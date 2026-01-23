@@ -40,6 +40,15 @@ This command executes `sync_skills.sh` and `sync_agents.sh`, using `rsync` to mi
 - `~/.claude/skills/agentic-workloads/`
 - `~/.claude/agents/agentic-workloads/`
 
+### Installation via skills.sh
+
+You can also install these skills using [skills.sh](https://skills.sh/):
+
+```bash
+# Install all skills from this repository
+npx skills add yu-iskw/agentic-workloads
+```
+
 ---
 
 ## 🛠️ Key Components
