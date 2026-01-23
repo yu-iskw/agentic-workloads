@@ -1,0 +1,82 @@
+---
+description: Managing Agent Skills and Agents in this project. Use this rule when creating, editing, or managing skills in ./skills/ or agents in ./agents/.
+globs: skills/**, agents/**, .cursor/skills/**, .cursor/agents/**, **/*.md
+---
+# Agent Skills Management
+
+This project manages reusable Agent Skills and Agents according to the [Agent Skills Specification](https://agentskills.io).
+
+## Agent Skills Specification
+
+Follow these strict rules when creating or editing skills in `skills/` or `.cursor/skills/`:
+
+### 1. Naming Conventions
+
+- **Regex**: `^[a-z0-9][a-z0-9-]*[a-z0-9]$`
+- **Rules**: Max 64 characters. Lowercase letters, numbers, and hyphens only. Must not start or end with a hyphen. No consecutive hyphens.
+- **Directory**: The `name` in `SKILL.md` MUST match the parent directory name exactly.
+
+### 2. Directory Structure
+
+A skill is a directory containing at minimum a `SKILL.md` file. Optional subdirectories:
+
+- `scripts/`: Executable code (Python, Bash, JS) that agents can run.
+- `references/`: Additional documentation or technical references loaded on demand.
+- `assets/`: Static resources like templates, images, or data files.
+
+### 3. SKILL.md Frontmatter
+
+The `SKILL.md` file MUST contain YAML frontmatter with at least `name` and `description`.
+
+```yaml
+---
+name: skill-name
+description: Clear description of what this skill does and when to use it.
+license: Apache-2.0 (Optional)
+compatibility: Environment requirements (Optional)
+metadata:
+  author: name (Optional)
+  version: "1.0" (Optional)
+allowed-tools: bash(git:*) Read (Optional)
+---
+```
+
+### 4. Body Content (SKILL.md)
+
+- **"When to use this skill"**: Always include a section describing triggers and context.
+- **Instructions**: Clear, step-by-step guidance.
+- **Progressive Disclosure**: Keep `SKILL.md` under 500 lines (~5000 tokens). Move detailed reference material to `references/`.
+
+## Reliability & CLI Usage
+
+When implementing or using Agent Skills that interact with CLI tools:
+
+- **Check Help Messages**: ALWAYS run `command --help` or `command -h` to verify available flags, arguments, and expected behavior.
+- **Do not assume**: Even for common tools, versions may vary. Verify syntax locally before finalizing the skill.
+
+## Directory Structure
+
+* `./skills/`: **Source directory** for Agent Skills. Place new skills here.
+* `./agents/`: **Source directory** for Agents. Place new agents here.
+* `./.cursor/skills/`: Cursor-specific meta-skills (for creating other skills).
+* `./.cursor/agents/`: Cursor-specific agents.
+* `./.cursor/rules/`: Cursor rules.
+
+**CRITICAL**: Do not confuse `./.cursor/{skills,agents}` with `./{skills,agents}`. The latter are the actual project artifacts.
+
+## Meta-Skills
+
+We use the central `implement-agent-skill` to create new skills. Do not just write a generic `SKILL.md`.
+
+* `implement-agent-skill`: The primary entry point for creating any skill (Analysis, Workflow, Scaffold, Tool Wrapper, or Meta).
+
+**Consultant**: Use `.cursor/agents/agent-skill-consultant.md` to decide which template/mode to use within `implement-agent-skill`.
+
+## Synchronization
+
+* **Skills**: Run `./sync_skills.sh` to synchronize `./skills/` to:
+  * `~/.claude/skills/` (Global)
+  * `.claude/skills/` (Local)
+* **Agents**: Run `./sync_agents.sh` to synchronize `./agents/` to:
+  * `~/.claude/agents/` (Global)
+  * `.claude/agents/` (Local)
