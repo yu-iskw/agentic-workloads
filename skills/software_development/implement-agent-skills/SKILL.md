@@ -55,9 +55,25 @@ Once the tool is identified, tailor the Agent Skill implementation accordingly:
 
 When implementing a new skill, always follow the established best practices and select the most appropriate template as a starting point.
 
+### Specification Compliance
+
+Ensure the skill follows the [official Agent Skills specification](https://agentskills.io/specification):
+
+- **Naming**: Directory and `SKILL.md` name must be kebab-case and match.
+- **Frontmatter**: Include all required fields (`name`, `description`). Use optional fields (`license`, `compatibility`, `metadata`, `allowed-tools`) if applicable.
+- **Structure**: Use `scripts/`, `references/`, and `assets/` subdirectories to offload details for progressive disclosure.
+
+### Validation
+
+Before completing the task:
+
+1.  **Check Syntax**: Verify YAML frontmatter is valid.
+2.  **Validate**: If the `skills-ref` tool is available, run `skills-ref validate ./<skill-directory>`.
+3.  **Manual Review**: Ensure the `description` is keyword-rich for discovery.
+
 ### Best Practices
 
-See [references/best-practices.md](references/best-practices.md) for naming, description, and progressive disclosure standards.
+See [references/best-practices.md](references/best-practices.md) for detailed naming, description, and progressive disclosure standards.
 
 ### Available Templates
 

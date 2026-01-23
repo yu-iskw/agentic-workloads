@@ -1,44 +1,75 @@
 # Best Practices for Implementation
 
-When creating a new Agent Skill, adhere to the following standards from the Agent Skills specification:
+When creating a new Agent Skill, adhere to the following standards from the official [Agent Skills specification](https://agentskills.io/specification):
 
 ## Directory & Naming
 
 - **Structure**: Each skill must be in its own directory: `skills/<skill-name>/`.
 - **File**: The main file must be named `SKILL.md`.
 - **Naming Convention**:
-  - Use **kebab-case** (lowercase letters, numbers, hyphens).
-  - Max 64 characters.
-  - Must match the directory name.
-  - Example: `pdf-processing` (Good), `PDF_Helper` (Bad).
+  - Use **unicode lowercase alphanumeric characters and hyphens** (`a-z`, `0-9`, and `-`).
+  - Must match the parent directory name exactly.
+  - Length: 1-64 characters.
+  - Must not start or end with a hyphen.
+  - Must not contain consecutive hyphens (`--`).
+  - Example: `pdf-processing` (Good), `PDF_Helper` (Bad), `pdf--processing` (Bad).
 
-## Frontmatter & Description
+## Frontmatter & Metadata
 
-Every `SKILL.md` must start with YAML frontmatter. The `description` is the most critical field for discovery.
+Every `SKILL.md` must start with YAML frontmatter containing required and optional fields.
 
 ```yaml
 ---
-name: my-skill-name
-description: Brief summary of capabilities. Use when [trigger condition/keywords].
+name: skill-name
+description: Brief summary of what this skill does and when to use it.
+license: Apache-2.0 (Optional)
+compatibility: Requires git, docker, jq (Optional, max 500 chars)
+metadata: (Optional)
+  author: example-org
+  version: "1.0"
+allowed-tools: Bash(git:*) Read (Optional, space-delimited list)
 ---
 ```
 
-- **Description Rules**:
-  - Include **WHAT** the skill does.
-  - Include **WHEN** to use it (trigger terms/phrases).
-  - Keep it under 1024 characters.
-  - _Example_: "Extracts text from PDF files. Use when the user needs to read, parse, or analyze PDF documents."
+### Required Fields
+
+- **name**: Must match the directory name and follow naming conventions.
+- **description**: 1-1024 characters. Should describe both **what** the skill does and **when** to use it. Include specific keywords for agent discovery.
+
+### Optional Fields
+
+- **license**: License name or reference to a bundled license file.
+- **compatibility**: Environment requirements (e.g., specific OS, tools, or internet access).
+- **metadata**: Arbitrary key-value mapping for custom properties.
+- **allowed-tools**: Space-delimited list of pre-approved tools.
+
+## Standard Directory Structure
+
+Organize additional resources into these optional subdirectories:
+
+- `scripts/`: Contains executable code (Python, Bash, JS). Scripts should be self-contained and handle errors gracefully.
+- `references/`: Detailed technical documentation, templates, or domain-specific data.
+- `assets/`: Static resources like configuration templates, images, or lookup tables.
 
 ## Progressive Disclosure
 
-To keep the context window efficient:
+Structure the skill for efficient context usage:
 
-1.  **Keep `SKILL.md` Concise**: Aim for < 500 lines. It identifies the skill and provides high-level instructions.
-2.  **Offload Details**: Place heavy documentation, tables, or long references in a `references/` subdirectory (e.g., `references/api-docs.md`).
-3.  **Scripts**: Place executable code in a `scripts/` subdirectory.
+1.  **Metadata** (~100 tokens): `name` and `description` (loaded at startup).
+2.  **Instructions** (< 5000 tokens recommended): The full `SKILL.md` body (loaded when activated).
+3.  **Resources** (as needed): External files in `scripts/`, `references/`, or `assets/` (loaded only when required).
 
-## CLI & Script Safety
+## File References
 
-- **Verification**: When using CLI tools, always check `command --help` to verify flags and syntax; do not assume versions.
-- **Error Handling**: Scripts should produce clear error messages if they fail, allowing the agent to self-correct.
-- **Paths**: Use relative paths from the skill root (e.g., `scripts/analyze.py`).
+- **Paths**: Use relative paths from the skill root (e.g., `[details](references/DETAIL.md)`).
+- **Depth**: Keep file references one level deep from `SKILL.md`. Avoid deeply nested chains.
+
+## Validation
+
+Before finalizing a skill, validate it using the `skills-ref` CLI:
+
+```bash
+skills-ref validate ./my-skill
+```
+
+This ensures the frontmatter and naming conventions strictly follow the specification.
