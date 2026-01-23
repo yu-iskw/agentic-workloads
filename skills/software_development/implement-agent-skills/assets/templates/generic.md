@@ -1,6 +1,12 @@
 ---
 name: your-skill-name
 description: Brief summary of what this skill does. Use when [trigger conditions/keywords].
+license: (Optional: e.g., Apache-2.0)
+compatibility: (Optional: Environment requirements)
+metadata:
+  author: (Optional)
+  version: (Optional)
+allowed-tools: (Optional: space-delimited list of tools)
 ---
 
 # Your Skill Name
