@@ -1,0 +1,45 @@
+---
+description: Managing Agent Skills and Agents in this project. Use this rule when creating, editing, or managing skills in ./skills/ or agents in ./agents/.
+globs: skills/**, agents/**, .cursor/skills/**, .cursor/agents/**, **/*.md
+---
+# Agent Skills Management
+
+This project manages reusable Agent Skills and Agents.
+
+## Directory Structure
+
+* `./skills/`: **Source directory** for Agent Skills. Place new skills here.
+* `./agents/`: **Source directory** for Agents. Place new agents here.
+* `./.cursor/skills/`: Cursor-specific meta-skills (for creating other skills).
+* `./.cursor/agents/`: Cursor-specific agents.
+* `./.cursor/rules/`: Cursor rules.
+
+**CRITICAL**: Do not confuse `./.cursor/{skills,agents}` with `./{skills,agents}`. The latter are the actual project artifacts.
+
+## Meta-Skills (Pattern 4)
+
+We use specialized meta-skills to create new skills. Do not just write a generic `SKILL.md`.
+
+* `implement-tool-wrapper-skill`: For CLI/API wrappers.
+* `implement-workflow-skill`: For SOPs and workflows.
+* `implement-scaffold-skill`: For code generation/scaffolding.
+* `implement-analysis-skill`: For debugging/auditing.
+* `implement-meta-skill`: For orchestrating other skills.
+
+**Consultant**: Use `.cursor/agents/agent-skill-consultant.md` to decide which one to use.
+
+## Synchronization
+
+* **Skills**: Run `./sync_skills.sh` to synchronize `./skills/` to:
+  * `~/.claude/skills/` (Global)
+  * `.claude/skills/` (Local)
+* **Agents**: Run `./sync_agents.sh` to synchronize `./agents/` to:
+  * `~/.claude/agents/` (Global)
+  * `.claude/agents/` (Local)
+
+## Agent Skills Specification
+
+Follow the Agent Skills specification (<https://agentskills.io>):
+
+* Each skill resides in its own directory: `skills/<skill-name>/`.
+* The main definition file is `skills/<skill-name>/SKILL.md`.
