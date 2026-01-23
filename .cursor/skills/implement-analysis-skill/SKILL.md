@@ -9,8 +9,9 @@ Use this skill when the task requires analysis, investigation, or "thinking" rat
 ## Workflow
 
 1. **Identify Analysis Task**: What are we analyzing?
-2. **Create Directory**: Ensure `skills/analyze-<subject>/` exists.
-3. **Create SKILL.md**: Use the template below.
+2. **Research Tools**: Check help messages (`--help`) of tools like `grep`, `log-cli`, etc., to find relevant analysis flags.
+3. **Create Directory**: Ensure `skills/analyze-<subject>/` exists.
+4. **Create SKILL.md**: Use the template below.
 
 ## SKILL.md Template
 

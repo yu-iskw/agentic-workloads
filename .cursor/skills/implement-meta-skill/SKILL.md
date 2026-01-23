@@ -9,8 +9,9 @@ Use this skill when you need a high-level manager to coordinate multiple special
 ## Workflow
 
 1. **Identify Goal**: What is the high-level mission?
-2. **Create Directory**: Ensure `skills/orchestrate-<mission>/` exists.
-3. **Create SKILL.md**: Use the template below.
+2. **Verify Dependencies**: Ensure that any commands delegated to sub-skills have been verified via `--help` in those skills.
+3. **Create Directory**: Ensure `skills/orchestrate-<mission>/` exists.
+4. **Create SKILL.md**: Use the template below.
 
 ## SKILL.md Template
 

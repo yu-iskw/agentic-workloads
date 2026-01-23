@@ -9,8 +9,9 @@ Use this skill when you need to expose a CLI tool (e.g., `kubectl`, `aws`, `git`
 ## Workflow
 
 1. **Identify Tool**: Determine the CLI tool or API to wrap.
-2. **Create Directory**: Ensure `skills/<tool-name>-wrapper/` exists.
-3. **Create SKILL.md**: Use the template below.
+2. **Check Help Message**: Run `[tool-name] --help` to confirm flags and subcommands.
+3. **Create Directory**: Ensure `skills/<tool-name>-wrapper/` exists.
+4. **Create SKILL.md**: Use the template below.
 
 ## SKILL.md Template
 

@@ -9,8 +9,9 @@ Use this skill when you need to teach an agent a specific multi-step process (e.
 ## Workflow
 
 1. **Identify Process**: Define the goal of the workflow.
-2. **Create Directory**: Ensure `skills/<process-name>/` exists.
-3. **Create SKILL.md**: Use the template below.
+2. **Check Command Help**: Verify CLI flags and arguments for any tools involved via `--help`.
+3. **Create Directory**: Ensure `skills/<process-name>/` exists.
+4. **Create SKILL.md**: Use the template below.
 
 ## SKILL.md Template
 

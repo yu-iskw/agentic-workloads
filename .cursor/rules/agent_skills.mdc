@@ -6,6 +6,13 @@ globs: skills/**, agents/**, .cursor/skills/**, .cursor/agents/**, **/*.md
 
 This project manages reusable Agent Skills and Agents.
 
+## Reliability & CLI Usage
+
+When implementing or using Agent Skills that interact with CLI tools:
+
+- **Check Help Messages**: ALWAYS run `command --help` or `command -h` to verify available flags, arguments, and expected behavior.
+- **Do not assume**: Even for common tools, versions may vary. Verify syntax locally before finalizing the skill.
+
 ## Directory Structure
 
 * `./skills/`: **Source directory** for Agent Skills. Place new skills here.

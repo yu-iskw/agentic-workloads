@@ -9,8 +9,9 @@ Use this skill when you need an agent to consistently generate boilerplate code,
 ## Workflow
 
 1. **Identify Component**: What are we scaffolding?
-2. **Create Directory**: Ensure `skills/scaffold-<component>/` exists.
-3. **Create SKILL.md**: Use the template below.
+2. **Check Scaffolding Tools**: If using CLIs like `npx`, `cargo`, or `uv` to initialize, check their `--help` for correct templates/flags.
+3. **Create Directory**: Ensure `skills/scaffold-<component>/` exists.
+4. **Create SKILL.md**: Use the template below.
 
 ## SKILL.md Template
 
