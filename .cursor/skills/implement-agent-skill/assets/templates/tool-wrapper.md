@@ -1,30 +1,20 @@
-# Implement Tool Wrapper Skill
-
-This skill helps you create a new Agent Skill that wraps an existing CLI tool or API.
-
-## Description
-
-Use this skill when you need to expose a CLI tool (e.g., `kubectl`, `aws`, `git`) to an agent. It provides a template focused on tool authorization, command usage, and error handling.
-
-## Workflow
-
-1. **Identify Tool**: Determine the CLI tool or API to wrap.
-2. **Check Help Message**: Run `[tool-name] --help` to confirm flags and subcommands.
-3. **Create Directory**: Ensure `skills/<tool-name>-wrapper/` exists.
-4. **Create SKILL.md**: Use the template below.
-
-## SKILL.md Template
-
-```markdown
 ---
 name: [tool-name]-wrapper
-description: Interface for the [Tool Name] CLI/API
+description: [Action] [Context] via CLI/API interface. Use when [User Trigger].
 allowed-tools: [bash, [tool-name]]
+license: Apache-2.0
+metadata:
+  author: [Author]
+  version: "1.0"
 ---
 
 # [Tool Name] Wrapper
 
 This skill wraps the [Tool Name] CLI to provide safe and structured access for agents.
+
+## When to use this skill
+
+Use this skill when you need to interact with [Tool Name] for tasks like [Common Task 1], [Common Task 2].
 
 ## Supported Commands
 
@@ -44,4 +34,7 @@ The following commands are authorized and recommended:
 - If `[Error X]` occurs, try running `[Recovery Command]`.
 - Common exit codes:
   - `1`: General error (check logs).
-```
+
+## Progressive Disclosure
+
+If the tool has complex configuration or many subcommands, store detailed command references in `references/[TOOL_NAME]_COMMANDS.md`.

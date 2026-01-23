@@ -1,29 +1,19 @@
-# Implement Analysis Skill
-
-This skill helps you create a new Agent Skill for reasoning, debugging, or auditing tasks.
-
-## Description
-
-Use this skill when the task requires analysis, investigation, or "thinking" rather than just execution (e.g., "analyze-logs", "security-audit").
-
-## Workflow
-
-1. **Identify Analysis Task**: What are we analyzing?
-2. **Research Tools**: Check help messages (`--help`) of tools like `grep`, `log-cli`, etc., to find relevant analysis flags.
-3. **Create Directory**: Ensure `skills/analyze-<subject>/` exists.
-4. **Create SKILL.md**: Use the template below.
-
-## SKILL.md Template
-
-```markdown
 ---
 name: analyze-[subject]
-description: Guidelines for analyzing and debugging [Subject]
+description: [Action] [Context] to identify issues or patterns. Use when [User Trigger].
+license: Apache-2.0
+metadata:
+  author: [Author]
+  version: "1.0"
 ---
 
 # [Subject] Analysis
 
 This skill provides a framework for investigating [Subject].
+
+## When to use this skill
+
+Use this skill when the task requires [Type of Analysis] (e.g., investigating [Problem], auditing [Subject]).
 
 ## Investigation Strategy
 
@@ -54,4 +44,7 @@ Produce a report in the following structure:
 - **Issue 1** (Severity: [Level]): [Description]
   - _Evidence_: [Log snippet]
   - _Recommendation_: [Fix]
-```
+
+## Progressive Disclosure
+
+If analysis requires specific scripts, place them in `scripts/`. Large datasets or log samples should be referenced via `assets/`.

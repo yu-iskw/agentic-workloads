@@ -1,29 +1,19 @@
-# Implement Workflow Skill
-
-This skill helps you create a new Agent Skill that defines a Standard Operating Procedure (SOP) or workflow.
-
-## Description
-
-Use this skill when you need to teach an agent a specific multi-step process (e.g., "deploy-to-staging", "onboard-user"). It ensures consistency and verification at each step.
-
-## Workflow
-
-1. **Identify Process**: Define the goal of the workflow.
-2. **Check Command Help**: Verify CLI flags and arguments for any tools involved via `--help`.
-3. **Create Directory**: Ensure `skills/<process-name>/` exists.
-4. **Create SKILL.md**: Use the template below.
-
-## SKILL.md Template
-
-```markdown
 ---
 name: [process-name]
-description: Step-by-step workflow for [Process Name]
+description: [Action] [Context] using a step-by-step workflow. Use when [User Trigger].
+license: Apache-2.0
+metadata:
+  author: [Author]
+  version: "1.0"
 ---
 
 # Workflow: [Process Name]
 
 This skill guides you through the process of [Process Name]. Follow these steps exactly.
+
+## When to use this skill
+
+Use this skill when you need to [Goal of the process]. This ensures consistency and proper verification.
 
 ## Prerequisites
 
@@ -52,4 +42,7 @@ If any step fails:
 
 1.  Run `[Rollback Command]`.
 2.  Report the error to the user.
-```
+
+## Progressive Disclosure
+
+For complex workflows, store detailed troubleshooting guides in `references/TROUBLESHOOTING.md`.

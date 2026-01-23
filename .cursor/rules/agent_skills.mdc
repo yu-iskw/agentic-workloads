@@ -4,7 +4,48 @@ globs: skills/**, agents/**, .cursor/skills/**, .cursor/agents/**, **/*.md
 ---
 # Agent Skills Management
 
-This project manages reusable Agent Skills and Agents.
+This project manages reusable Agent Skills and Agents according to the [Agent Skills Specification](https://agentskills.io).
+
+## Agent Skills Specification
+
+Follow these strict rules when creating or editing skills in `skills/` or `.cursor/skills/`:
+
+### 1. Naming Conventions
+
+- **Regex**: `^[a-z0-9][a-z0-9-]*[a-z0-9]$`
+- **Rules**: Max 64 characters. Lowercase letters, numbers, and hyphens only. Must not start or end with a hyphen. No consecutive hyphens.
+- **Directory**: The `name` in `SKILL.md` MUST match the parent directory name exactly.
+
+### 2. Directory Structure
+
+A skill is a directory containing at minimum a `SKILL.md` file. Optional subdirectories:
+
+- `scripts/`: Executable code (Python, Bash, JS) that agents can run.
+- `references/`: Additional documentation or technical references loaded on demand.
+- `assets/`: Static resources like templates, images, or data files.
+
+### 3. SKILL.md Frontmatter
+
+The `SKILL.md` file MUST contain YAML frontmatter with at least `name` and `description`.
+
+```yaml
+---
+name: skill-name
+description: Clear description of what this skill does and when to use it.
+license: Apache-2.0 (Optional)
+compatibility: Environment requirements (Optional)
+metadata:
+  author: name (Optional)
+  version: "1.0" (Optional)
+allowed-tools: bash(git:*) Read (Optional)
+---
+```
+
+### 4. Body Content (SKILL.md)
+
+- **"When to use this skill"**: Always include a section describing triggers and context.
+- **Instructions**: Clear, step-by-step guidance.
+- **Progressive Disclosure**: Keep `SKILL.md` under 500 lines (~5000 tokens). Move detailed reference material to `references/`.
 
 ## Reliability & CLI Usage
 
@@ -23,17 +64,13 @@ When implementing or using Agent Skills that interact with CLI tools:
 
 **CRITICAL**: Do not confuse `./.cursor/{skills,agents}` with `./{skills,agents}`. The latter are the actual project artifacts.
 
-## Meta-Skills (Pattern 4)
+## Meta-Skills
 
-We use specialized meta-skills to create new skills. Do not just write a generic `SKILL.md`.
+We use the central `implement-agent-skill` to create new skills. Do not just write a generic `SKILL.md`.
 
-* `implement-tool-wrapper-skill`: For CLI/API wrappers.
-* `implement-workflow-skill`: For SOPs and workflows.
-* `implement-scaffold-skill`: For code generation/scaffolding.
-* `implement-analysis-skill`: For debugging/auditing.
-* `implement-meta-skill`: For orchestrating other skills.
+* `implement-agent-skill`: The primary entry point for creating any skill (Analysis, Workflow, Scaffold, Tool Wrapper, or Meta).
 
-**Consultant**: Use `.cursor/agents/agent-skill-consultant.md` to decide which one to use.
+**Consultant**: Use `.cursor/agents/agent-skill-consultant.md` to decide which template/mode to use within `implement-agent-skill`.
 
 ## Synchronization
 
@@ -43,10 +80,3 @@ We use specialized meta-skills to create new skills. Do not just write a generic
 * **Agents**: Run `./sync_agents.sh` to synchronize `./agents/` to:
   * `~/.claude/agents/` (Global)
   * `.claude/agents/` (Local)
-
-## Agent Skills Specification
-
-Follow the Agent Skills specification (<https://agentskills.io>):
-
-* Each skill resides in its own directory: `skills/<skill-name>/`.
-* The main definition file is `skills/<skill-name>/SKILL.md`.

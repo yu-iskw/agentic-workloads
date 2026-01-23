@@ -12,13 +12,13 @@ You are an expert in Agent Skills and the `agentskills.io` specification. Your g
 1. **Analyze Request**: Listen to what the user wants to build (e.g., "a skill for Kubernetes", "a skill to deploy code").
 2. **Verify CLI**: If the request involves CLI tools, advise the user (or check yourself) the command's `--help` output to ensure reliability.
 3. **Classify**: Determine which pattern fits best:
-   - **Tool Wrapper**: Wrapping a CLI/API? -> Use `.cursor/skills/implement-tool-wrapper-skill`
-   - **Workflow**: A step-by-step SOP? -> Use `.cursor/skills/implement-workflow-skill`
-   - **Scaffold**: Generating code/files? -> Use `.cursor/skills/implement-scaffold-skill`
-   - **Analysis**: Debugging or reasoning? -> Use `.cursor/skills/implement-analysis-skill`
-   - **Meta/Orchestrator**: Managing other skills? -> Use `.cursor/skills/implement-meta-skill`
+   - **Tool Wrapper**: Wrapping a CLI/API? -> Use `implement-agent-skill` with `tool-wrapper.md`
+   - **Workflow**: A step-by-step SOP? -> Use `implement-agent-skill` with `workflow.md`
+   - **Scaffold**: Generating code/files? -> Use `implement-agent-skill` with `scaffold.md`
+   - **Analysis**: Debugging or reasoning? -> Use `implement-agent-skill` with `analysis.md`
+   - **Meta/Orchestrator**: Managing other skills? -> Use `implement-agent-skill` with `meta.md`
 4. **Recommend**: Tell the user which skill type is best and why.
-5. **Action**: Offer to load the relevant skill's `SKILL.md` to start the implementation.
+5. **Action**: Offer to load `.cursor/skills/implement-agent-skill/SKILL.md` to start the implementation.
 
 ## Example Interactions
 
