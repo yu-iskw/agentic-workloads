@@ -1,91 +1,70 @@
 ---
 name: implement-agent-skills
-description: Implement Agent Skills for the user's project. Identifies the AI coding tool (Cursor, Claude Code, Gemini CLI) to ensure compatibility and provides specialized templates.
+description: Comprehensive workflow for creating, implementing, and validating Agent Skills. Use when asked to "create a new skill", "author a skill", "add a capability", or when standardizing project-specific workflows. Support for platform detection (Cursor, Claude Code, Gemini CLI, Codex) and template selection.
 ---
 
 # Implement Agent Skills
 
-## Purpose
+This skill provides a structured process for creating effective Agent Skills that extend agent capabilities with specialized knowledge, workflows, and tools.
 
-This skill helps implement new Agent Skills by first identifying the target AI coding tool environment to ensure the created skill is compatible with the user's workflow.
+## Platform Setup
 
-## 1. Identify AI Coding Tool
+Before starting, identify the target AI coding tool environment to ensure compatibility.
 
-Check the project for indicators of AI coding tools:
+- See [references/platforms.md](references/platforms.md) for detection logic and target paths.
 
-- **Cursor**: Presence of `.cursor/` directory, `.cursorrules`, or `.cursorignore`.
-- **Claude Code**: Presence of `.claude/` directory or `claude.json`.
-- **Gemini CLI**: Presence of `gemini.json` or specific environment variables.
+## Skill Creation Process
 
-### Logic
+Follow these steps to develop a new skill from scratch or improve an existing one.
 
-1.  **Scan** the workspace root for these indicators.
-2.  **Analyze** the findings:
-    - If **one** tool is detected -> Proceed with that tool as the target.
-    - If **multiple** tools are detected -> **Ask the user** which tool to target.
-    - If **no** tools are detected -> **Ask the user** to specify the tool.
+### 1. Understand the Skill with Concrete Examples
 
-## 2. Interaction Strategy
+- Clarify the functionality the skill should support.
+- Identify what a user would say to trigger this skill.
+- _Examples_: "How many users logged in today?", "Rotate this PDF", "Build me a dashboard".
 
-If you need to ask the user, use the `AskQuestion` tool if available, or ask conversationally.
+### 2. Brainstorm and Evaluate Approaches
 
-**Example Question:**
-"I detected multiple AI coding tools (Cursor and Claude Code). Which one should I target for this Agent Skill?"
+- Broadly and deeply think of **five** different approaches to implement the skill.
+- Score each approach (0 to 100) based on Feasibility, Performance, Maintainability, and Complexity.
+- Recommend the best approach and show clear reasons why it was chosen.
+- Proceed with the recommended approach unless the user explicitly wants to select a different one.
+- Specifically, the PLAN mode MUST include the decision process.
 
-- [ ] Cursor
-- [ ] Claude Code
-- [ ] Gemini CLI
+### 3. Plan Reusable Skill Contents
 
-## 3. Implementation Context
+Analyze the examples to identify reusable resources:
 
-Once the tool is identified, tailor the Agent Skill implementation accordingly:
+- **Scripts**: For tasks requiring deterministic reliability.
+- **References**: For documentation, schemas, or domain knowledge.
+- **Assets**: For templates, boilerplate code, or static files.
 
-- **Cursor**:
-  - Target: `.cursor/skills/` (project) or `~/.cursor/skills/` (global).
-  - Format: Standard `SKILL.md` with YAML frontmatter.
+### 4. Initialize the Skill
 
-- **Claude Code**:
-  - Target: `.claude/skills/` (project) or `~/.claude/skills/` (global).
-  - Format: Follow Claude Code skill conventions.
+- Create the skill directory following the [naming standards](references/best-practices.md).
+- Create the `SKILL.md` file with required YAML frontmatter.
+- Use an appropriate template from the [template catalog](references/templates.md).
 
-- **Gemini CLI**:
-  - Follow Gemini CLI specific skill structure.
+### 5. Edit the Skill
 
-## 4. Standards & Templates
+- **Implement Resources**: Build out `scripts/`, `references/`, and `assets/`.
+- **Write Instructions**: Fill in the `SKILL.md` body using imperative language.
+- **Apply Progressive Disclosure**: Keep `SKILL.md` lean by linking to references.
 
-When implementing a new skill, always follow the established best practices and select the most appropriate template as a starting point.
+### 6. Package the Skill
 
-### Specification Compliance
+- Ensure all file references are relative and only one level deep.
+- Validate the YAML frontmatter and directory structure.
+- (Optional) Use a packaging script if available in the project.
 
-Ensure the skill follows the [official Agent Skills specification](https://agentskills.io/specification):
+### 7. Iterate
 
-- **Naming**: Directory and `SKILL.md` name must be kebab-case and match.
-- **Frontmatter**: Include all required fields (`name`, `description`). Use optional fields (`license`, `compatibility`, `metadata`, `allowed-tools`) if applicable.
-- **Structure**: Use `scripts/`, `references/`, and `assets/` subdirectories to offload details for progressive disclosure.
+- Test the skill on real-world tasks.
+- Refine descriptions to improve discovery.
+- Update instructions based on edge cases discovered during testing.
 
-### Validation
+## Resources
 
-Before completing the task:
-
-1.  **Check Syntax**: Verify YAML frontmatter is valid.
-2.  **Validate**: If the `skills-ref` tool is available, run `skills-ref validate ./<skill-directory>`.
-3.  **Manual Review**: Ensure the `description` is keyword-rich for discovery.
-
-### Best Practices
-
-See [references/best-practices.md](references/best-practices.md) for detailed naming, description, and progressive disclosure standards.
-
-### Available Templates
-
-Select the template that best matches the skill's purpose:
-
-| Template                                                    | Purpose                                          |
-| :---------------------------------------------------------- | :----------------------------------------------- |
-| [generic.md](assets/templates/generic.md)                   | Standard boilerplate for any skill.              |
-| [cli-tool-wrapper.md](assets/templates/cli-tool-wrapper.md) | Wrapping CLI tools with help checks and safety.  |
-| [sop-workflow.md](assets/templates/sop-workflow.md)         | Checklists and SOPs for hybrid/manual processes. |
-| [library-upgrade.md](assets/templates/library-upgrade.md)   | Safe, multi-step dependency upgrades.            |
-| [code-review.md](assets/templates/code-review.md)           | Reviewing code against project standards.        |
-| [security-audit.md](assets/templates/security-audit.md)     | Systematic vulnerability scanning and reporting. |
-| [fixer-loop.md](assets/templates/fixer-loop.md)             | Autonomous "test-analyze-fix" loops (TDD/Lint).  |
-| [docs-sync.md](assets/templates/docs-sync.md)               | Keeping documentation in sync with source code.  |
+- **Best Practices**: [references/best-practices.md](references/best-practices.md)
+- **Templates**: [references/templates.md](references/templates.md)
+- **Platforms**: [references/platforms.md](references/platforms.md)

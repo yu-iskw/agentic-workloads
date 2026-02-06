@@ -17,6 +17,7 @@ runtimes:
 # This is the section where you manage your linters. (https://docs.trunk.io/check/configuration)
 lint:
   enabled:
+    - markdown-link-check@3.14.2
     - osv-scanner@2.2.4
     - trivy@0.67.2
     - actionlint@1.7.8
