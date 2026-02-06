@@ -1,3 +1,5 @@
 # We don't want to commit the Claude directory.
 # Instead, we utilize Cursor to manage the skills and agents.
 .claude/
+
+.todo_list/
