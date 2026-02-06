@@ -57,7 +57,7 @@ npx skills add yu-iskw/agentic-workloads
 
 | Skill                                                                                              | Description                                                       |
 | :------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
-| **[Solve Root Problem](skills/general/solve-root-problem/SKILL.md)**                               | Systematic evaluation of solution approaches with scoring.        |
+| **[Solve Root Problem](skills/general/problem-solving/SKILL.md)**                                  | Systematic evaluation of solution approaches with scoring.        |
 | **[Implement Agent Skills](skills/software_development/implement-agent-skills/SKILL.md)**          | A meta-skill to scaffold new skills following best practices.     |
 | **[Go Upgrade Workflow](skills/software_development/go/go-upgrade-workflow/SKILL.md)**             | Safe, multi-step dependency upgrades for Go projects.             |
 | **[Node Upgrade Workflow](skills/software_development/node/node-upgrade-workflow/SKILL.md)**       | Comprehensive upgrade paths for npm, pnpm, yarn, and bun.         |

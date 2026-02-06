@@ -16,10 +16,6 @@ Ensure code quality and adherence to [Topic] standards in the project.
 - [ ] **Security**: No obvious vulnerabilities (e.g., input validation).
 - [ ] **Maintainability**: Low complexity and good separation of concerns.
 
-## Standards Reference
-
-- For detailed standards, see [references/STANDARDS.md](references/STANDARDS.md)
-
 ## Example Feedback
 
 - 🔴 **Critical**: [Example of a blocker]

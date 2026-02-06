@@ -30,7 +30,3 @@ A brief explanation of what this skill helps the agent achieve.
 ```[language]
 [Example output]
 ```
-
-## Additional Resources
-
-- For detailed standards, see [REFERENCE.md](references/REFERENCE.md)

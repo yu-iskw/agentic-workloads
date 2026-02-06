@@ -27,9 +27,9 @@ brew install trivy osv-scanner trunk
 
 **Manual Installation:**
 
-- **trivy**: [Installation Guide](https://aquasecurity.github.io/trivy/latest/getting-started/installation/)
+- **trivy**: [Installation Guide](https://trivy.dev/docs/latest/getting-started/installation/)
 - **osv-scanner**: [Installation Guide](https://github.com/google/osv-scanner#installation)
-- **trunk**: [Installation Guide](https://docs.trunk.io/check/installation)
+- **trunk**: [Installation Guide](https://docs.trunk.io/code-quality/setup-and-installation)
 
 ## Workflow Steps
 

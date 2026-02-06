@@ -9,8 +9,8 @@ export VISUAL=true
 # adr new returns the relative path of the created ADR to stdout
 CREATED_FILE=$(adr new "$@")
 
-if [ $? -eq 0 ]; then
-	echo "$CREATED_FILE"
+if CREATED_FILE=$(adr new "$@"); then
+	echo "${CREATED_FILE}"
 else
 	echo "Error: Failed to create ADR." >&2
 	exit 1
